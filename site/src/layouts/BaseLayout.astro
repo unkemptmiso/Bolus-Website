@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import SeoHead from "../components/seo/SeoHead.astro";
 import Footer from "../components/site/Footer.astro";
 import Header from "../components/site/Header.astro";
+import AnalyticsConsent from "../components/site/AnalyticsConsent.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -93,5 +94,6 @@ const faviconPngHref = `/favicon-mark.png?v=${faviconVersion}`;
       </article>
     </main>
     {showFooter && <Footer omitGroups={footerOmitGroups} variant={footerVariant} />}
+    <AnalyticsConsent />
   </body>
 </html>
