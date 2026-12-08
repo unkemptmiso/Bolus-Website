@@ -79,7 +79,7 @@ export const siteMetadata = {
   },
   headerCta: {
     label: "Get the app",
-    href: appStoreListingUrl,
+    href: "/#download",
     variant: "primary" as const,
   },
 };

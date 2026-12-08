@@ -37,8 +37,7 @@ describe("canonical URL policy", () => {
     expect(astroConfigSource).toContain("return !sitemapExcludedPaths.has(path);");
   });
 
-  it("keeps the retired waitlist page out of the sitemap without making it a 404", () => {
-    expect(astroConfigSource).toContain('const retiredPaths = ["/waitlist"];');
-    expect(astroConfigSource).toContain("sitemapExcludedPaths");
+  it("allows the restored waitlist page into the sitemap", () => {
+    expect(astroConfigSource).not.toContain('const retiredPaths = ["/waitlist"];');
   });
 });

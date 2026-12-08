@@ -12,8 +12,8 @@ const waitlistApiSource = readFileSync(
 );
 
 describe("waitlist form submission", () => {
-  it("does not ship the retired waitlist form page", () => {
-    expect(existsSync(waitlistPagePath)).toBe(false);
+  it("restores the waitlist form page", () => {
+    expect(existsSync(waitlistPagePath)).toBe(true);
   });
 
   it("validates and appends waitlist submissions through the API route", () => {

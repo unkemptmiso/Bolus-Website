@@ -25,26 +25,12 @@ describe("SEO redirects", () => {
     }
   });
 
-  it("retires the waitlist route with direct permanent redirects to the App Store listing", () => {
-    const expectedRedirects = [
-      `/waitlist  ${officialAppStoreUrl}  301`,
-      `/waitlist/  ${officialAppStoreUrl}  301`,
-      `/waitlist/index.html  ${officialAppStoreUrl}  301`,
-    ];
-
-    for (const redirect of expectedRedirects) {
-      expect(redirectsSource).toContain(redirect);
-    }
-
-    expect(redirectsSource).not.toContain("/waitlist  /waitlist/  301");
-  });
-
-  it("also retires waitlist URLs in Worker middleware before Astro can 404", () => {
-    expect(middlewareSource).toContain("retiredWaitlistPaths");
-    expect(middlewareSource).toContain('"/waitlist"');
-    expect(middlewareSource).toContain('"/waitlist/"');
-    expect(middlewareSource).toContain('"/waitlist/index.html"');
-    expect(middlewareSource).toContain("Response.redirect(appStoreListingUrl, 301)");
+  it("canonicalizes waitlist aliases without redirecting Android visitors to Apple", () => {
+    expect(redirectsSource).toContain("/waitlist  /waitlist/  301");
+    expect(redirectsSource).toContain("/waitlist/index.html  /waitlist/  301");
+    expect(redirectsSource).not.toContain(`/waitlist/  ${officialAppStoreUrl}  301`);
+    expect(middlewareSource).not.toContain("retiredWaitlistPaths");
+    expect(middlewareSource).not.toContain("Response.redirect(appStoreListingUrl, 301)");
   });
 
   it("redirects old legal aliases with and without trailing slashes", () => {

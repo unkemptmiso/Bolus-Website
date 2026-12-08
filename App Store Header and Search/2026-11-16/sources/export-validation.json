@@ -1,0 +1,42 @@
+[
+  {
+    "file": "direction-1-ditch-paper-header.png",
+    "width": 3840,
+    "height": 1646,
+    "bitDepth": 8,
+    "colorType": "RGB",
+    "hasAlpha": false,
+    "crc": "pass",
+    "bytes": 3119451
+  },
+  {
+    "file": "direction-1-ditch-paper-search.png",
+    "width": 3840,
+    "height": 2560,
+    "bitDepth": 8,
+    "colorType": "RGB",
+    "hasAlpha": false,
+    "crc": "pass",
+    "bytes": 380858
+  },
+  {
+    "file": "direction-3-clean-records-header.png",
+    "width": 3840,
+    "height": 1646,
+    "bitDepth": 8,
+    "colorType": "RGB",
+    "hasAlpha": false,
+    "crc": "pass",
+    "bytes": 307025
+  },
+  {
+    "file": "direction-3-clean-records-search.png",
+    "width": 3840,
+    "height": 2560,
+    "bitDepth": 8,
+    "colorType": "RGB",
+    "hasAlpha": false,
+    "crc": "pass",
+    "bytes": 458393
+  }
+]

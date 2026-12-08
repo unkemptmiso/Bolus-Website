@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
+const headerCtaHref = currentPath === "/" ? "#download" : siteMetadata.headerCta.href;
 const headerCtaIsExternal = siteMetadata.headerCta.href.startsWith("http");
 const resolvedNavigation = headerNavigation.reduce<Array<{ label: string; path: string }>>(
   (items, item) => {
@@ -92,7 +93,7 @@ const mobileNavigation = [
       <div class="nav-shell__edge nav-shell__edge--action">
         <a
           class="header-action"
-          href={siteMetadata.headerCta.href}
+          href={headerCtaHref}
           target={headerCtaIsExternal ? "_blank" : undefined}
           rel={headerCtaIsExternal ? "noopener noreferrer" : undefined}
         >
@@ -145,7 +146,7 @@ const mobileNavigation = [
         <div class="mobile-header__actions">
           <a
             class="mobile-header__cta"
-            href={siteMetadata.headerCta.href}
+            href={headerCtaHref}
             target={headerCtaIsExternal ? "_blank" : undefined}
             rel={headerCtaIsExternal ? "noopener noreferrer" : undefined}
           >
@@ -237,7 +238,7 @@ const mobileNavigation = [
     const navShell = header?.querySelector("[data-nav-shell]");
     const menuToggle = header?.querySelector("[data-mobile-menu-toggle]");
     const mobileMenuPanel = header?.querySelector("[data-mobile-menu-panel]");
-    const mobileMenuLinks = header?.querySelectorAll("[data-mobile-menu-link]") ?? [];
+    const mobileMenuLinks = header?.querySelectorAll("[data-mobile-menu-link], .mobile-header__cta") ?? [];
     const phoneQuery = window.matchMedia("(max-width: 743px)");
     const condensedEnterThreshold = 18;
     const condensedExitThreshold = 6;

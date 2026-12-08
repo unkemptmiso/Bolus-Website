@@ -11,8 +11,7 @@ const isDev = process.env.NODE_ENV !== 'production';
 const noindexPaths = pageRegistry
   .filter((page) => page.noindex)
   .map((page) => page.path);
-const retiredPaths = ["/waitlist"];
-const sitemapExcludedPaths = new Set([...noindexPaths, ...retiredPaths]);
+const sitemapExcludedPaths = new Set(noindexPaths);
 
 // https://astro.build/config
 export default defineConfig({

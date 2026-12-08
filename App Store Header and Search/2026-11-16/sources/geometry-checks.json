@@ -1,0 +1,54 @@
+[
+  {
+    "alpha" : false,
+    "criticalElementsInsideSafeArea" : 5,
+    "height" : 1646,
+    "name" : "direction-1-ditch-paper-header",
+    "safeArea" : [
+      1097,
+      493,
+      1646,
+      661
+    ],
+    "width" : 3840
+  },
+  {
+    "alpha" : false,
+    "criticalElementsInsideSafeArea" : 5,
+    "height" : 2560,
+    "name" : "direction-1-ditch-paper-search",
+    "safeArea" : [
+      836,
+      765,
+      2168,
+      1030
+    ],
+    "width" : 3840
+  },
+  {
+    "alpha" : false,
+    "criticalElementsInsideSafeArea" : 5,
+    "height" : 1646,
+    "name" : "direction-3-clean-records-header",
+    "safeArea" : [
+      1097,
+      493,
+      1646,
+      661
+    ],
+    "width" : 3840
+  },
+  {
+    "alpha" : false,
+    "criticalElementsInsideSafeArea" : 6,
+    "height" : 2560,
+    "name" : "direction-3-clean-records-search",
+    "safeArea" : [
+      836,
+      765,
+      2168,
+      1030
+    ],
+    "width" : 3840
+  }
+]

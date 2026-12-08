@@ -23,18 +23,18 @@ const officialAppStoreUrl =
   "https://apps.apple.com/us/app/bolus-anesthesia-record/id6761444886";
 
 describe("waitlist navigation", () => {
-  it("routes app CTAs to the official App Store listing", () => {
+  it("routes the header to downloads and Android to the waitlist", () => {
     expect(siteManifestSource).toContain('label: "Get the app"');
     expect(siteManifestSource).toContain(
       `export const appStoreListingUrl = "${officialAppStoreUrl}";`,
     );
-    expect(siteManifestSource).toContain("href: appStoreListingUrl");
-    expect(downloadSectionSource).toContain('class="download-section__button"');
+    expect(siteManifestSource).toMatch(/headerCta: \{[\s\S]*?href: "\/#download"/);
+    expect(downloadSectionSource).toContain('class="download-section__store-link"');
     expect(downloadSectionSource).toContain(
       'import { appStoreListingUrl } from "../../config/site-manifest";',
     );
     expect(downloadSectionSource).toContain("href={appStoreListingUrl}");
-    expect(downloadSectionSource).not.toContain('href="/waitlist"');
+    expect(downloadSectionSource).toContain('href="/waitlist/"');
   });
 
   it("keeps the Bolus brand links pointed at the homepage", () => {

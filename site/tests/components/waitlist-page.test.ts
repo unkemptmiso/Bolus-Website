@@ -13,15 +13,15 @@ const redirectsSource = readFileSync(new URL("../../public/_redirects", import.m
 const officialAppStoreUrl =
   "https://apps.apple.com/us/app/bolus-anesthesia-record/id6761444886";
 
-describe("waitlist page retirement", () => {
-  it("does not ship a waitlist page or waitlist content document", () => {
-    expect(existsSync(waitlistPagePath)).toBe(false);
-    expect(existsSync(waitlistContentPath)).toBe(false);
+describe("Android waitlist page", () => {
+  it("restores the waitlist page and its metadata", () => {
+    expect(existsSync(waitlistPagePath)).toBe(true);
+    expect(existsSync(waitlistContentPath)).toBe(true);
   });
 
-  it("keeps old waitlist URLs on a direct permanent redirect instead of a 404", () => {
-    expect(redirectsSource).toContain(`/waitlist  ${officialAppStoreUrl}  301`);
-    expect(redirectsSource).toContain(`/waitlist/  ${officialAppStoreUrl}  301`);
-    expect(redirectsSource).toContain(`/waitlist/index.html  ${officialAppStoreUrl}  301`);
+  it("keeps old waitlist URLs on the restored page", () => {
+    expect(redirectsSource).toContain("/waitlist  /waitlist/  301");
+    expect(redirectsSource).not.toContain(`/waitlist/  ${officialAppStoreUrl}  301`);
+    expect(redirectsSource).toContain("/waitlist/index.html  /waitlist/  301");
   });
 });

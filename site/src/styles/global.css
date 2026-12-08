@@ -2117,6 +2117,7 @@ ul {
 }
 
 .download-section {
+  scroll-margin-top: 6rem;
   padding: 3.25rem 0 5.75rem;
 }
 
@@ -2172,75 +2173,68 @@ ul {
   will-change: filter;
 }
 
-.download-section__button {
+.download-section__stores {
+  --store-badge-height: 48px;
   position: relative;
   z-index: 2;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.62rem;
-  min-height: 3.28rem;
-  padding: 0.88rem 1.36rem;
-  border-radius: 999px;
-  background: #000000;
-  color: #ffffff;
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  box-shadow: 0 14px 24px rgba(15, 23, 42, 0.14);
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0 auto;
+  padding: 0.75rem;
 }
 
-.download-section__button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05) 55%, transparent 100%);
-  opacity: 0;
-  transition: opacity 180ms ease;
-  pointer-events: none;
-}
-
-.download-section__button:hover,
-.download-section__button:focus-visible {
-  /* Removed white ring and glow to eliminate translucent border effect */
-  box-shadow:
-    0 16px 32px rgba(15, 23, 42, 0.18),
-    0 4px 10px rgba(15, 23, 42, 0.08);
-  transform: translateY(-1px);
-}
-
-.download-section__button:hover::after,
-.download-section__button:focus-visible::after {
-  opacity: 1;
-}
-
-.download-section__button-icon {
-  position: relative;
-  z-index: 1;
+.download-section__store-link {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1rem;
-  height: 1rem;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
 }
 
-.download-section__button-icon svg {
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
-  transform: none;
+.download-section__store-link:focus-visible {
+  outline: 3px solid var(--color-accent, #4d93ff);
+  outline-offset: 5px;
 }
 
-.download-section__button span {
-  transform: none;
+.download-section__store-link img {
+  display: block;
+  width: auto;
+  height: var(--store-badge-height);
 }
 
-.download-section__button span:last-child {
-  position: relative;
-  z-index: 1;
+/* Account for PNG clear space, then balance Google's wider badge visually. */
+.download-section__store-link--google img {
+  height: calc(var(--store-badge-height) * 250 / 168 * 0.945);
+}
+
+.download-section__availability {
+  margin: 0.5rem auto 0;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.download-section__availability a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 743px) {
+  .download-section__stores {
+    --store-badge-height: 40px;
+    gap: 0.25rem;
+    padding: 0.75rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .download-section__devices {
